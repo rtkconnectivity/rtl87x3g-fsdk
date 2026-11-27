@@ -1,0 +1,16 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+
+menuconfig REALTEK_HAL
+   bool "hal config"
+   depends on SOC_SERIES_RTL87X3G
+
+if REALTEK_HAL
+orsource "../../../hal/Kconfig"
+endif
+
+
+rsource "../../board/evb/Kconfig.soc.RTL8773G"

@@ -1,0 +1,14 @@
+version: v3.14.0.13
+archives:
+- dir: bin
+  archive: bin.zip
+  url: https://github.com/rtkconnectivity/rtl87x3g-fsdk/releases/download/fsdk-v3.14.0-13/bin.zip
+  sha256: 00201d4ac796b547e648f7ebd9089bbff9c984dbd37569427fc46706db17e90c
+  size: 52545273
+  files: 191
+- dir: tool
+  archive: tool.zip
+  url: https://github.com/rtkconnectivity/rtl87x3g-fsdk/releases/download/fsdk-v3.14.0-13/tool.zip
+  sha256: 790d3807f99970838cbc24d9be5b268d46406c792ad62ca98cb1a2b3c759b26b
+  size: 455848168
+  files: 15

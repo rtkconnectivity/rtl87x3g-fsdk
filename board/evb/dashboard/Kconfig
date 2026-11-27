@@ -1,0 +1,31 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+mainmenu "realtek dashboard mainmenu"
+
+menu "dashboard"
+rsource "../../../src/Kconfig"
+endmenu
+
+config REALTEK_APP_DASHBOARD_DEMO_SUPPORT
+   bool "dashboard app"
+   default y
+config REALTEK_BUILD_CJSON
+   bool
+   default y  
+config REALTEK_APP_USE_LVGL_FOR_DASHBOARD
+   bool "use lvgl"
+   default n
+config REALTEK_APP_DASHBOARD_WITH_MIJIA
+   bool "use mijia"
+   default n
+config REALTEK_APP_DASHBOARD_WITH_MIJIA_SECURE
+   bool "use mijia with secure"
+   default n
+config REALTEK_H264_DECODER
+   bool "use h264 decoder"
+   default y
+
+rsource "../../../Kconfig"

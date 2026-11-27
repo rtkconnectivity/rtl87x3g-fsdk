@@ -1,0 +1,28 @@
+//-----------------------------------------------------------------------------------------------
+//20261127(v3.14.0.13)
+APP: 0.0.0.1(Commit-Id: 5cc244832ef1540160244b5ff599d1fd934fd4f9)
+
+Sys Patch Commit-Id: 172dc8eae89c69c1f2325edddcce398b4a742450
+
+Stack Patch Commit-Id: 2316ca48386cadfe7ef2f8d3e656404040a503a9
+
+CherryPick Commit-Id: 923608f5dd203c0d7f538ac222faf178be5d0247,887ad75eb3d20c1cd74f4f2857928294fbb047c4,bc734ae20be03a11de7fc3efd97ccd1e9a4fb0a1, 7f0784e3170b08f8590afe0bc54c9e72b68aa10b
+
+Change Note: 
+
+
+OTA Header: 0.0.0.1
+DSP Image: v3.0.5.81
+DspConfigTool: dspconfigtool_v3.140.62.7_patch_02
+MCUConfigTool: mcuconfigtool_common_sdk_v10.140.159.0
+MPPGTool: v7.1.180.0
+DebugAnalyzer: v4.2.1.5
+AciHostCLI: common_sdk-v3.14.0
+AudioConnect Android App: v2.20.32
+AudioConnect Android SDK: v2.20.32
+AudioConnect iOS App: v2.25.0
+AudioConnect iOS SDK: v1.27.0
+OTA Android App: v3.14.33
+OTA Android SDK: v3.14.33
+OTA iOS App: v4.15.3
+OTA iOS SDK: v1.18.3

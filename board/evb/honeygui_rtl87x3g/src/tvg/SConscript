@@ -1,0 +1,26 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+Import('SDK_ROOT')
+import menu_config
+import os
+from building import *
+
+cwd = GetCurrentDir()
+
+
+src = []
+src += Glob('*.c')
+src += Glob('*.cpp')
+src += [cwd + '/lib/thorvg.lib']
+inc = [cwd, cwd + '/include']
+
+
+group = DefineGroup('thorvg', src, depend=['CONFIG_REALTEK_THORVG_LIB'], CPPPATH=inc)
+Return('group')
+
+
+
+

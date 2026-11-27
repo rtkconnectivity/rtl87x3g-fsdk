@@ -1,0 +1,20 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+
+menu "board option"
+config SOC_SERIES_RTL87X3G
+	bool "RTL8773G"
+	default y
+rsource "../../bin/rtl87x3g/Kconfig.board"
+endmenu
+if SOC_SERIES_RTL87X3G
+config REALTEK_SOC_SERIES_NAME
+   string
+   default "RTL8773G"
+endif
+if SOC_SERIES_RTL87X3G
+rsource "Kconfig.RTL8773G.sdk"
+endif

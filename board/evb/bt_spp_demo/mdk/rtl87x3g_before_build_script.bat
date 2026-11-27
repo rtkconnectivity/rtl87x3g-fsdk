@@ -1,0 +1,9 @@
+@echo off
+set flash_bank_path=%1
+set feature=%2
+
+
+ copy ..\..\..\..\bin\rtl87x3g\flash_map_config\%flash_bank_path%\flash_%flash_bank_path%\flash_map.h ..\..\..\..\bin\rtl87x3g\flash_map_config\flash_map.h
+ copy ..\..\..\..\bin\rtl87x3g\upperstack_stamp\%flash_bank_path%\upperstack_compile_stamp.h ..\..\..\..\bin\rtl87x3g\upperstack_stamp\upperstack_compile_stamp.h
+ copy ..\..\..\..\bin\rtl87x3g\gap_lib\gap_utils_%flash_bank_path%.lib ..\..\..\..\bin\rtl87x3g\gap_utils.lib
+

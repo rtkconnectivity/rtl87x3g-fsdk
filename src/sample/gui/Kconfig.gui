@@ -1,0 +1,456 @@
+# HoneyGUI Configuration
+
+menuconfig REALTEK_HONEYGUI
+    bool "Enable HoneyGUI Framework"
+    default n
+    select REALTEK_GUI_WIDGET_OBJ
+    select REALTEK_GUI_WIDGET_IMG
+    select REALTEK_GUI_WIDGET_WIN
+    select REALTEK_GUI_WIDGET_TEXT
+    help
+      Enable Realtek HoneyGUI graphics framework
+
+      The four selected widgets are the mandatory core of this release; see
+      "HoneyGUI Widget Configuration" for why they cannot be turned off yet.
+
+if REALTEK_HONEYGUI
+
+choice
+    prompt "Select HoneyGUI Demo"
+    default REALTEK_BUILD_EXAMPLE_IMAGE_WIDGET
+    optional
+    depends on !REALTEK_BUILD_HONEYGUI_APP
+    help
+      Select one demo to build (mutually exclusive, or select none).
+      Cannot be selected when Build HoneyGUI APP is enabled.
+
+config REALTEK_BUILD_EXAMPLE_IMAGE_WIDGET
+    bool "Image Widget Demo"
+    help
+      HoneyGUI Base Demo - Image Widget
+
+config REALTEK_BUILD_EXAMPLE_SVG_WIDGET
+    bool "SVG Widget Demo"
+    select REALTEK_GUI_WIDGET_SVG
+    help
+      HoneyGUI Base Demo - SVG Widget
+
+config REALTEK_BUILD_EXAMPLE_GIF_WIDGET
+    bool "GIF Widget Demo"
+    select REALTEK_GUI_WIDGET_GIF
+    help
+      HoneyGUI Base Demo - GIF Widget (Animated GIF support)
+
+config REALTEK_BUILD_EXAMPLE_TEXT_WIDGET
+    bool "Text Widget Demo"
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    select REALTEK_GUI_WIDGET_LIST
+    select REALTEK_GUI_WIDGET_VIEW
+    help
+      HoneyGUI Base Demo - Text Widget
+
+config REALTEK_BUILD_EXAMPLE_SYSVAL_REQUEST
+    bool "System Value Request Demo"
+    help
+      HoneyGUI system value request demo showing standard
+      platform-independent values through the asynchronous sysval API.
+
+config REALTEK_BUILD_EXAMPLE_SYSVAL_SUBSCRIBE
+    bool "System Value Subscription Demo"
+    help
+      HoneyGUI system value subscription demo showing how a screen consumes
+      values published by the platform.
+
+config REALTEK_BUILD_REAL_DOG_3D
+    bool "3D Dog Demo"
+    select REALTEK_BUILD_LITE3D
+    select REALTEK_GUI_WIDGET_LITE3D
+    help
+      HoneyGUI 3D Demo
+
+config REALTEK_BUILD_REAL_EARTH_3D
+    bool "3D Earth Demo"
+    select REALTEK_BUILD_LITE3D
+    select REALTEK_GUI_WIDGET_LITE3D
+    help
+      HoneyGUI 3D Demo
+
+config REALTEK_BUILD_REAL_DONUT_3D
+    bool "3D Donut Demo"
+    select REALTEK_BUILD_LITE3D
+    select REALTEK_GUI_WIDGET_LITE3D
+    help
+      HoneyGUI 3D Demo
+
+config REALTEK_BUILD_REAL_PIKACHU_GLTF_3D
+    bool "3D Pikachu GLTF Demo"
+    select REALTEK_BUILD_LITE3D
+    select REALTEK_GUI_WIDGET_LITE3D
+    help
+      HoneyGUI 3D GLTF Demo
+
+config REALTEK_BUILD_REAL_FLAG_GLTF_3D
+    bool "3D Flag GLTF Demo"
+    select REALTEK_BUILD_LITE3D
+    select REALTEK_GUI_WIDGET_LITE3D
+    help
+      HoneyGUI 3D GLTF Demo
+
+config REALTEK_BUILD_REAL_ROBOT_GLTF_3D
+    bool "3D Robot GLTF Demo"
+    select REALTEK_BUILD_LITE3D
+    select REALTEK_GUI_WIDGET_LITE3D
+    help
+      HoneyGUI 3D GLTF Demo
+
+config REALTEK_BUILD_REAL_SEAWATER_3D
+    bool "3D Seawater Demo"
+    select REALTEK_BUILD_LITE3D
+    select REALTEK_GUI_WIDGET_LITE3D
+    select REALTEK_GUI_WIDGET_CANVAS
+    help
+      HoneyGUI 3D Seawater Demo
+
+config REALTEK_BUILD_REAL_VIEW
+    bool "View Demo"
+    select REALTEK_GUI_WIDGET_VIEW
+    help
+      HoneyGUI View Demo
+
+config REALTEK_BUILD_EXAMPLE_LIST_WIDGET
+    bool "List Widget Demo"
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    select REALTEK_GUI_WIDGET_LIST
+    help
+      HoneyGUI List Demo
+
+config REALTEK_BUILD_EXAMPLE_CARD_LIST_WIDGET
+    bool "Card List Widget Demo"
+    select REALTEK_GUI_WIDGET_CARD_LIST
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    help
+      HoneyGUI Card List Demo: 3-D perspective carousel with inertia scrolling,
+      auto-snap, loop mode, and horizontal/vertical orientations.
+
+config REALTEK_BUILD_EXAMPLE_MENU_CELLULAR_WIDGET
+    bool "Menu Cellular Widget Demo"
+    select REALTEK_GUI_WIDGET_CANVAS
+    select REALTEK_GUI_WIDGET_MENU_CELLULAR
+    help
+      HoneyGUI Menu Cellular Demo
+
+config REALTEK_BUILD_REAL_CANVAS
+    bool "Canvas Demo"
+    select REALTEK_GUI_WIDGET_CANVAS
+    help
+      HoneyGUI Canvas Demo
+
+config REALTEK_BUILD_REAL_LITE_ARC
+    bool "Geometry ARC Demo"
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    help
+      HoneyGUI Geometry ARC Demo
+
+config REALTEK_BUILD_GEOMETRY_BENCH
+    bool "Geometry Benchmark"
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    help
+      Measures rect, circle and arc raster and blit cost, payload size and
+      cache sharing, then prints the result at init and returns. No UI: this
+      exists to record numbers, not to be looked at.
+
+config REALTEK_BUILD_REAL_LITE_RECT
+    bool "Geometry RECT Demo"
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    select REALTEK_GUI_WIDGET_VIEW
+    help
+      HoneyGUI Geometry RECT Demo
+
+config REALTEK_BUILD_REAL_LITE_CIRCLE
+    bool "Geometry CIRCLE Demo"
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    help
+      HoneyGUI Geometry CIRCLE Demo
+
+config REALTEK_BUILD_EXAMPLE_QBCODE_WIDGET
+    bool "QRCode Widget Demo"
+    select REALTEK_GUI_WIDGET_QBCODE
+    help
+      HoneyGUI QRCode Widget Demo
+
+config REALTEK_BUILD_EXAMPLE_GLASS_EFFECT_WIDGET
+    bool "Glass Effect Demo"
+    select REALTEK_GUI_WIDGET_GLASS
+    select REALTEK_GUI_WIDGET_VIDEO
+    help
+      HoneyGUI Glass Effect Demo
+
+config REALTEK_BUILD_EXAMPLE_VIDEO_WIDGET
+    bool "Video Widget Demo"
+    select REALTEK_GUI_WIDGET_VIDEO
+    help
+      HoneyGUI Video Widget Demo
+
+config REALTEK_BUILD_EXAMPLE_LITE_VIDEO_WIDGET
+    bool "Lite Video Unified Widget Demo (MSV1 + Cinepak)"
+    select REALTEK_GUI_WIDGET_LITE_VIDEO
+    help
+      HoneyGUI Lite Video unified widget demo.
+      Auto-detects and plays both Microsoft Video 1 (MSV1) and Cinepak AVI files
+      through the same gui_lite_video API. Tap to toggle play/pause;
+      double-click to switch between video sources (cross-codec switching supported).
+
+config REALTEK_BUILD_EXAMPLE_STREAM_WIDGET
+    bool "Stream Widget Demo (live RAW video stream)"
+    select REALTEK_GUI_WIDGET_STREAM
+    help
+      HoneyGUI Stream widget demo.
+      A background producer thread feeds synthetic RGB565 frames through the
+      stream_transport FIFO and the gui_stream widget displays them live.
+      Tap to toggle play/pause.
+
+config REALTEK_BUILD_REAL_BOX2D
+    bool "Box2D Demo"
+    select REALTEK_BUILD_GUI_BOX2D
+    select REALTEK_GUI_WIDGET_CANVAS
+    help
+      HoneyGUI Box2D Demo
+
+config REALTEK_BUILD_GUI_410_502_DEMO
+    bool "GUI Demo 410x502"
+    select REALTEK_BUILD_LITE3D
+    select REALTEK_BUILD_GUI_BOX2D
+    select REALTEK_GUI_WIDGET_LITE3D
+    select REALTEK_GUI_WIDGET_VIEW
+    select REALTEK_GUI_WIDGET_CANVAS
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    select REALTEK_GUI_WIDGET_LIST
+    select REALTEK_GUI_WIDGET_GLASS
+    select REALTEK_GUI_WIDGET_VIDEO
+    select REALTEK_GUI_WIDGET_QBCODE
+    select REALTEK_GUI_WIDGET_SOCCER
+    select REALTEK_GUI_WIDGET_MENU_CELLULAR
+    help
+      HoneyGUI Demo for 410x502 resolution
+
+config REALTEK_BUILD_GUI_466_466_DEMO
+    bool "GUI Demo 466x466"
+    select REALTEK_GUI_WIDGET_VIEW
+    help
+      HoneyGUI Demo for 466x466 resolution
+
+config REALTEK_BUILD_EMBEDED_TEST
+    bool "GUI Embedded Test"
+    select REALTEK_BUILD_LITE3D
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    select REALTEK_GUI_WIDGET_LIST
+    select REALTEK_GUI_WIDGET_LITE3D
+    select REALTEK_GUI_WIDGET_VIDEO
+    help
+      HoneyGUI embedded test
+
+config REALTEK_BUILD_GUI_800_480_DEMO
+    bool "GUI Demo 800x480"
+    select REALTEK_GUI_WIDGET_VIEW
+    select REALTEK_GUI_WIDGET_CANVAS
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    help
+      HoneyGUI Demo for 800x480 resolution
+
+config REALTEK_BUILD_HML_DESIGNER
+    bool "HML Designer Application"
+    select REALTEK_BUILD_XML_LOADER
+    help
+      Load UI from HML files generated by HoneyGUI Designer
+
+config REALTEK_BUILD_PARTICLE_DEMO
+    bool "Particle System Demo"
+    select REALTEK_BUILD_PARTICLE_SYSTEM
+    select REALTEK_GUI_WIDGET_PARTICLE
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    select REALTEK_GUI_WIDGET_LIST
+    help
+      HoneyGUI Particle System Demo - includes firework, trail, touch,
+      snow and bubble effects examples
+
+endchoice
+
+menu "HoneyGUI Feature Configuration"
+
+config REALTEK_BUILD_LETTER_SHELL
+    bool "Enable LetterShell"
+    default y
+    help
+      HoneyGUI Enable LetterShell
+
+config REALTEK_BUILD_MONKEY_TEST
+    bool "Enable Monkey Test Log"
+    default n
+    help
+      HoneyGUI Enable Monkey Test Log
+
+config REALTEK_H264_DECODER
+            bool "Enable REALTEK_H264_DECODER support"
+            default n
+
+        if REALTEK_H264_DECODER
+
+            config REALTEK_H264BSD
+                bool "Enable REALTEK H264BSD"
+
+        endif
+
+config REALTEK_BUILD_GUI_BOX2D
+    bool "Enable Box2D"
+    default n
+    help
+      HoneyGUI Box2D physics engine
+
+config REALTEK_BUILD_LITE3D
+    bool "Enable Lite3D library"
+    default n
+    help
+      HoneyGUI Enable Lite3D library
+
+config REALTEK_BUILD_XML_LOADER
+    bool "Enable XML Loader"
+    default n
+    select REALTEK_BUILD_LITE3D
+    select REALTEK_H264_DECODER
+    select REALTEK_GUI_WIDGET_VIEW
+    select REALTEK_GUI_WIDGET_LIST
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    select REALTEK_GUI_WIDGET_VIDEO
+    help
+      HoneyGUI Enable XML Loader (ezXML)
+
+config REALTEK_BUILD_PARTICLE_SYSTEM
+    bool "Enable Particle System"
+    default n
+    help
+      HoneyGUI Enable lightweight particle system for visual effects
+      including firework, trail, touch, snow and bubble effects.
+      The particle system core is independent and can be used
+      without HoneyGUI.
+
+config REALTEK_MINIMP3
+    bool "Enable Minimp3"
+    default n
+    help
+      HoneyGUI Enable Minimp3 decoder
+
+config REALTEK_BUILD_AUDIO
+    bool "Enable Audio"
+    default n
+    help
+      HoneyGUI Enable Audio, depending on "Minimp3" for simulator
+
+endmenu
+
+menu "HoneyGUI Widget Configuration"
+
+config REALTEK_GUI_WIDGET_OBJ
+    bool "gui_obj - base object (mandatory)"
+    help
+      Base object every widget inherits from. Locked on: core, server, dc
+      and input all depend on it.
+
+config REALTEK_GUI_WIDGET_IMG
+    bool "gui_img - image display (mandatory in this release)"
+    help
+      Locked on: gui_text depends on gui_img. Becomes optional once
+      engine/font is decoupled from gui_text.
+
+config REALTEK_GUI_WIDGET_WIN
+    bool "gui_win - window (mandatory in this release)"
+    help
+      Locked on: gui_text.h includes gui_win.h. Becomes optional once
+      engine/font is decoupled from gui_text.
+
+config REALTEK_GUI_WIDGET_TEXT
+    bool "gui_text - text rendering (mandatory in this release)"
+    help
+      Locked on: the whole engine/font API is expressed in terms of
+      gui_text_t (font_mem.h, font_ttf.h, font_stb.h, font_custom.h,
+      font_mem_img.h, font_mem_matrix.h).
+
+config REALTEK_GUI_WIDGET_VIEW
+    bool "gui_view - view container, button, transitions"
+    default y
+
+config REALTEK_GUI_WIDGET_CANVAS
+    bool "gui_canvas - custom drawing canvas"
+    default y
+
+config REALTEK_GUI_WIDGET_GEOMETRY
+    bool "gui_geometry - arc, circle, rect"
+    default y
+
+config REALTEK_GUI_WIDGET_LIST
+    bool "gui_list - scrollable list"
+    default y
+    select REALTEK_GUI_WIDGET_CANVAS
+    select REALTEK_GUI_WIDGET_VIEW
+
+config REALTEK_GUI_WIDGET_SVG
+    bool "gui_svg - SVG vector graphics"
+    default y
+
+config REALTEK_GUI_WIDGET_GIF
+    bool "gui_gif - animated GIF"
+    default y
+
+config REALTEK_GUI_WIDGET_GLASS
+    bool "gui_glass - glass / blur effect"
+    default y
+
+config REALTEK_GUI_WIDGET_VIDEO
+    bool "gui_video - video playback"
+    default y
+
+config REALTEK_GUI_WIDGET_LITE_VIDEO
+    bool "gui_lite_video - MSV1 + Cinepak unified video"
+    default y
+    select REALTEK_GUI_WIDGET_VIDEO
+
+config REALTEK_GUI_WIDGET_STREAM
+    bool "gui_stream - live RAW video stream"
+    default y
+    select REALTEK_GUI_WIDGET_LITE_VIDEO
+
+config REALTEK_GUI_WIDGET_QBCODE
+    bool "gui_qbcode - barcode / QR code"
+    default y
+
+config REALTEK_GUI_WIDGET_SOCCER
+    bool "gui_soccer - 2.5D soccer"
+    default y
+
+config REALTEK_GUI_WIDGET_CARD_LIST
+    bool "gui_card_list - 3D perspective carousel"
+    default y
+
+config REALTEK_GUI_WIDGET_MENU_CELLULAR
+    bool "gui_menu_cellular - cellular menu"
+    default y
+
+config REALTEK_GUI_WIDGET_LITE3D
+    bool "gui_lite3d - 3D rendering widget"
+    depends on REALTEK_BUILD_LITE3D
+    default y
+    help
+      Widget adapter for the Lite3D library. Kept separate from
+      REALTEK_BUILD_LITE3D so the library can be used without the widget.
+
+config REALTEK_GUI_WIDGET_PARTICLE
+    bool "gui_particle - particle effect widget"
+    depends on REALTEK_BUILD_PARTICLE_SYSTEM
+    default y
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    help
+      Widget adapter for the particle system core. The core in 3rd/particle
+      is independent and can be used without HoneyGUI.
+
+endmenu
+
+endif # CONFIG_REALTEK_HONEYGUI

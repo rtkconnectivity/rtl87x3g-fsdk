@@ -1,0 +1,213 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+
+menuconfig REALTEK_HAL
+   bool "hal config"
+   depends on SOC_SERIES_RTL87X3G
+
+if REALTEK_HAL
+config REALTEK_HAL_TARGET_NAME
+    string
+    default "libhal_utils"
+endif
+
+menuconfig REALTEK_BLE_MGR
+   bool "ble mgr"
+
+if REALTEK_BLE_MGR
+
+choice REALTEK_BLE_MGR_TARGET
+    prompt "target"
+    default REALTEK_BLE_MGR_TARGET_ALL
+
+config  REALTEK_BLE_MGR_TARGET_ALL
+    bool "all"
+    help
+      build le manager library target name for all
+
+if REALTEK_BLE_MGR_TARGET_ALL
+config REALTEK_BLE_MGR_TARGET_NAME
+    string
+    default "libble_mgr_all"
+endif
+
+endchoice
+
+endif
+
+menuconfig REALTEK_BLE_AUDIO
+   bool "ble audio"
+   
+if REALTEK_BLE_AUDIO
+
+choice REALTEK_BLE_AUDIO_TARGET
+    prompt "target"
+    default REALTEK_BLE_AUDIO_TARGET_DEFAULT
+
+config  REALTEK_BLE_AUDIO_TARGET_DEFAULT
+    bool "default"
+
+    help
+      build le audio library target name for default
+
+if REALTEK_BLE_AUDIO_TARGET_DEFAULT
+config REALTEK_BLE_AUDIO_TARGET_NAME
+    string
+    default "libleaudio"
+endif
+
+endchoice
+
+endif
+
+menuconfig REALTEK_DUAL_AUDIO_EFFECT
+   bool "dual audio effect"
+   help
+      use dual audio effect
+
+if REALTEK_DUAL_AUDIO_EFFECT
+
+config REALTEK_DUAL_AUDIO_EFFECT_TARGET_NAME
+   string
+   default "libdual_audio_effect"
+
+endif
+
+menuconfig REALTEK_FILESYSTEM
+   bool "filesystem"
+   help
+      use filesystem function
+
+if REALTEK_FILESYSTEM
+
+config REALTEK_FILESYSTEM_TARGET_NAME
+   string
+   default "libfilesystem"
+
+endif
+
+
+#framework
+menu "framework"
+
+menuconfig REALTEK_AM_AUDIO
+   bool "audio"
+   help
+     framework audio library
+
+if REALTEK_AM_AUDIO
+config REALTEK_AM_AUDIO_TARGET_NAME
+    string
+    default "libaudio"
+endif
+
+menuconfig REALTEK_BTM
+   bool "btm"
+   help
+     framework btm library
+
+if REALTEK_BTM
+config REALTEK_BTM_TARGET_NAME
+    string
+    default "libbtm"
+endif
+
+menuconfig REALTEK_CONSOLE
+   bool "console"
+   help
+     framework console library
+
+if REALTEK_CONSOLE
+config REALTEK_CONSOLE_TARGET_NAME
+   string
+   default "libconsole"
+endif
+
+menuconfig REALTEK_REMOTE
+   bool "remote"
+   help
+     framework remote library
+
+if REALTEK_REMOTE
+config REALTEK_REMOTE_TARGET_NAME
+   string
+   default "libremote"
+endif
+
+menuconfig REALTEK_SYSM
+   bool "sysm"
+   help
+     framework sysm library
+
+if REALTEK_SYSM
+config REALTEK_SYSM_TARGET_NAME
+   string
+   default "libsysm"
+endif
+
+endmenu
+
+menuconfig REALTEK_ADPCM
+   bool "ADPCM"
+   help
+      adpcm encode lib
+if REALTEK_ADPCM
+config REALTEK_ADPCM_TARGET_NAME
+   string
+   default "libima_adpcm_enc"
+endif
+
+
+menuconfig REALTEK_GFPS
+   bool "gfps"
+   help
+      gfps lib
+if REALTEK_GFPS
+config REALTEK_GFPS_TARGET_NAME
+   string
+   default "libgfps"
+endif
+
+
+menuconfig REALTEK_SD
+   bool "sd"
+   help
+      use sd function
+
+if REALTEK_SD
+
+config REALTEK_SD_TARGET_NAME
+   string
+   default "libsd"
+
+endif
+
+
+menuconfig REALTEK_MBEDTLS
+   bool "MBEDTLS"
+   help
+      use MBEDTLS function
+
+if REALTEK_MBEDTLS
+
+config REALTEK_MBEDTLS_TARGET_NAME
+   string
+   default "MBEDTLS"
+
+endif
+
+menuconfig REALTEK_LWIP
+   bool "LWIP"
+   help
+      use LWIP function
+
+if REALTEK_LWIP
+
+config REALTEK_LWIP_TARGET_NAME
+   string
+   default "LWIP"
+
+endif

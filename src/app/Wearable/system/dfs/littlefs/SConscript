@@ -1,0 +1,23 @@
+#Import('rt_config')
+from building import *
+
+cwd = GetCurrentDir()
+
+# add the general drivers.
+src = Split("""
+""")
+
+src += ['lfs.c',
+        'lfs_util.c',
+        'lfs_posix.c',
+        'rtk_fs.c'
+       ]
+
+CPPPATH = [cwd]
+CPPDEFINES = ['RTK_FS_LITTLEFS=1']
+
+
+
+group = DefineGroup('fs', src, depend = ['CONFIG_REALTEK_LITTLEFS'], CPPPATH = CPPPATH, CPPDEFINES = CPPDEFINES)
+
+Return('group')

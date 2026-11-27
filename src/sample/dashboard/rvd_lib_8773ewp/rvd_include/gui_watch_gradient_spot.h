@@ -1,0 +1,117 @@
+/*
+ * Copyright (c) 2026, Realtek Semiconductor Corporation
+ *
+ * SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+ */
+
+#ifndef __GUI_WATCH_GRADIENT_SPOT_H__
+#define __GUI_WATCH_GRADIENT_SPOT_H__
+
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/*============================================================================*
+ *                        Header Files
+ *============================================================================*/
+#include "guidef.h"
+#include "gui_api.h"
+#include "gui_canvas.h"
+#include "gui_watch_gradient_spot.h"
+
+
+/*============================================================================*
+ *                         Types
+ *============================================================================*/
+
+/** @brief  ... */
+typedef struct
+{
+    gui_obj_t base;
+    float c_x;
+    float c_y;
+} gui_watch_gradient_spot_t;
+
+
+/*============================================================================*
+ *                         Constants
+ *============================================================================*/
+
+
+/*============================================================================*
+ *                         Macros
+ *============================================================================*/
+
+#define WATCH_GRADIENT_SPOT_BASE      454.0f
+#define WATCH_GRADIENT_SPOT_SCLAE     ((float)(GET_BASE(this)->w)/WATCH_GRADIENT_SPOT_BASE)
+
+extern NVGcontext *nvgCreateAGGE(uint32_t w, uint32_t h, uint32_t stride,
+                                 enum NVGtexture format, uint8_t *data);
+extern void nvgDeleteAGGE(NVGcontext *ctx);
+
+
+/*============================================================================*
+ *                         Variables
+ *============================================================================*/
+
+
+/*============================================================================*
+ *                         Functions
+ *============================================================================*/
+
+/**
+  * @brief  Create a watch widget.
+  * @param  parent  Parent widget.
+  * @param  name    Widget name.
+  * @param  x       Left.
+  * @param  y       Top.
+  * @param  w       Width.
+  * @param  h       High.
+  * @return         gui_watch_gradient_spot_t* Widget pointer.
+  *
+  * <b>Example usage</b>
+  * \code{.c}
+  * void example_watch(void *parent)
+  * {
+  *     win_watch = gui_win_create(parent, "win", 0, 0, 368, 448);
+  *     gui_watch_gradient_spot_t *watch = gui_watch_gradient_spot_create(win_watch, "watchface", 0, 0, 0, 0);
+  *
+  * }
+  * \endcode
+  */
+gui_watch_gradient_spot_t *gui_watch_gradient_spot_create(void       *parent,
+                                                          const char *name,
+                                                          int16_t     x,
+                                                          int16_t     y,
+                                                          int16_t     w,
+                                                          int16_t     h);
+
+/**
+  * @brief  Set watch center.
+  * @param  this  gui_watch_gradient_spot_t Widget.
+  * @param  c_x   Left.
+  * @param  c_y   Top.
+  * @return       void.
+  *
+  * <b>Example usage</b>
+  * \code{.c}
+  * void example_watch(void *parent)
+  * {
+  *     win_watch = gui_win_create(parent, "win", 0, 0, 368, 448);
+  *     gui_watch_gradient_spot_t *watch = gui_watch_gradient_spot_create(win_watch, "watchface", 0, 0, 0, 0);
+  *    gui_watch_gradient_spot_t *watch = gui_watch_gradient_spot_set_center(watch, 368 / 2, 448 / 2);
+  *
+  * }
+  * \endcode
+  */
+void gui_watch_gradient_spot_set_center(gui_watch_gradient_spot_t *this, float c_x, float c_y);
+
+
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

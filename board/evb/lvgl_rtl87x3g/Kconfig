@@ -1,0 +1,23 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+#
+mainmenu "realtek lvgl mainmenu"
+
+menu "LVGL"
+rsource "../../../src/Kconfig"
+endmenu
+
+config REALTEK_APP_LVGL_DEMO_SUPPORT
+   bool
+   default y 
+config REALTEK_ROMFS
+   bool
+   default y 
+config REALTEK_BUILD_LVGL_V9
+   bool
+   default y
+
+rsource "../../../Kconfig"

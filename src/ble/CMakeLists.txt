@@ -1,0 +1,65 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+
+if(NOT compile_lib_only)
+	if(CONFIG_REALTEK_BT_AUDIO_TRX_APP)
+		target_include_directories(btAudioTrx PRIVATE ./bt_gatt_client)
+		target_include_directories(btAudioTrx PRIVATE ./gatt_client)
+		target_sources(btAudioTrx PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/gatt_client/bt_ext_ftl.c)
+		target_sources(btAudioTrx PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/gatt_client/gattc_tbl_storage.c)
+		target_sources(btAudioTrx PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/bt_gatt_client/hids_gatt_client.c)
+		target_sources(btAudioTrx PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/bt_gatt_client/ams_client.c)
+		target_sources(btAudioTrx PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/bt_gatt_client/bas_gatt_client.c)
+		target_sources(btAudioTrx PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/bt_gatt_client/ancs_gatt_client.c)
+		target_sources(btAudioTrx PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/profile/server/bas.c)
+		target_sources(btAudioTrx PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/profile/server/dis.c)
+	endif()
+
+	if(CONFIG_REALTEK_APP_DASHBOARD_DEMO_SUPPORT)
+		target_include_directories(dashboard PRIVATE ./bt_gatt_client)
+		target_include_directories(dashboard PRIVATE ./gatt_client)
+		target_sources(dashboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/gatt_client/bt_ext_ftl.c)
+		target_sources(dashboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/gatt_client/gattc_tbl_storage.c)
+		target_sources(dashboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/bt_gatt_client/hids_gatt_client.c)
+		target_sources(dashboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/bt_gatt_client/ams_client.c)
+		target_sources(dashboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/bt_gatt_client/bas_gatt_client.c)
+		target_sources(dashboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/bt_gatt_client/ancs_gatt_client.c)
+		target_sources(dashboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/profile/server/bas.c)
+		target_sources(dashboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/profile/server/dis.c)
+		target_sources(dashboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/profile/server/tps.c)
+	endif()
+
+
+	if(CONFIG_REALTEK_APP_TRANSCEIVER)
+		target_include_directories(transceiver PRIVATE ./bt_gatt_client)
+		target_include_directories(transceiver PRIVATE ./gatt_client)
+		target_sources(transceiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/gatt_client/bt_ext_ftl.c)
+		target_sources(transceiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/gatt_client/gattc_tbl_storage.c)
+		target_sources(transceiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/bt_gatt_client/hids_gatt_client.c)
+		target_sources(transceiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/bt_gatt_client/ams_client.c)
+		target_sources(transceiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/bt_gatt_client/bas_gatt_client.c)
+		target_sources(transceiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/bt_gatt_client/ancs_gatt_client.c)
+                target_sources(transceiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/bt_gatt_client/gaps_gatt_client.c)
+		target_sources(transceiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/profile/server/bas.c)
+		target_sources(transceiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/profile/server/dis.c)
+		target_sources(transceiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/profile/server/tps.c)
+	endif()
+
+	if(CONFIG_REALTEK_APP_LEA_CAP_INITIATOR)
+		target_sources(leaCAPInitiator PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/gatt_client/gattc_tbl_storage.c)
+		target_include_directories(leaCAPInitiator PRIVATE ./gatt_client)
+	endif()
+
+	if(CONFIG_REALTEK_APP_LEA_CAP_ACCEPTOR)
+		target_sources(leaCAPAcceptor PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/gatt_client/gattc_tbl_storage.c)
+		target_include_directories(leaCAPAcceptor PRIVATE ./gatt_client)
+	endif()
+
+	if(CONFIG_REALTEK_APP_LEA_CAP_COMMANDER)
+		target_sources(leaCAPCommander PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/gatt_client/gattc_tbl_storage.c)
+		target_include_directories(leaCAPCommander PRIVATE ./gatt_client)
+	endif()
+endif()

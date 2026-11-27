@@ -1,0 +1,12 @@
+#
+# .gitignore: Ignore untracked files or directories.
+#
+
+# Others
+RTE/
+app/
+bin/
+Objects/
+Listings/
+../.sconsign.dblite
+EventRecorderStub.scvd

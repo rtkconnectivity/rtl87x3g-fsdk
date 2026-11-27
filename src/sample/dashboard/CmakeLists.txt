@@ -1,0 +1,135 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+file(GLOB_RECURSE dashboard_app_srcs ./*.c)
+message(${dashboard_app_srcs})
+# HEADER_DIRECTORIES(dashboard_app_headers ./)
+file(GLOB_RECURSE dashboard_app_remove_srcs 
+    ./gui_port/fsal_posix.c 
+    ./gui_port/gui_fsal.c 
+    ./gui_port/gui_mem_fs.c 
+    ./ppe/acc_rtk_ppev2.c
+    ./rvd_app/custom_rvd_example.c
+    ./rvd_app/rvd_key_scan.c
+)
+
+file(GLOB_RECURSE dashboard_mijia_all_srcs ./mijia/*.c)
+list(REMOVE_ITEM dashboard_app_srcs ${dashboard_app_remove_srcs})
+list(REMOVE_ITEM dashboard_app_srcs ${dashboard_mijia_all_srcs})
+
+set(BASE_INCLUDE_DIRS
+    ${CMAKE_CURRENT_SOURCE_DIR}/
+    ${CMAKE_CURRENT_SOURCE_DIR}/ble
+    ${CMAKE_CURRENT_SOURCE_DIR}/communication
+    ${CMAKE_CURRENT_SOURCE_DIR}/dashboard_app
+    ${CMAKE_CURRENT_SOURCE_DIR}/dashboard_app/root_image
+    ${CMAKE_CURRENT_SOURCE_DIR}/gui_port
+    ${CMAKE_CURRENT_SOURCE_DIR}/spi_map
+	${CMAKE_CURRENT_SOURCE_DIR}/rvd_app
+    ${CMAKE_CURRENT_SOURCE_DIR}/app_customer
+    ${CMAKE_CURRENT_SOURCE_DIR}/app
+    ${CMAKE_CURRENT_SOURCE_DIR}/ble
+    ${CMAKE_CURRENT_SOURCE_DIR}/bond
+    ${CMAKE_CURRENT_SOURCE_DIR}/bqb
+    ${CMAKE_CURRENT_SOURCE_DIR}/bredr
+    ${CMAKE_CURRENT_SOURCE_DIR}/bt_audio
+    ${CMAKE_CURRENT_SOURCE_DIR}/bt_common
+    ${CMAKE_CURRENT_SOURCE_DIR}/cmd
+    ${CMAKE_CURRENT_SOURCE_DIR}/findmy
+    ${CMAKE_CURRENT_SOURCE_DIR}/findmy/ble_platform
+    ${CMAKE_CURRENT_SOURCE_DIR}/findmy/ble_profile
+    ${CMAKE_CURRENT_SOURCE_DIR}/findmy/fmna
+    ${CMAKE_CURRENT_SOURCE_DIR}/findmy/fmna/platform
+    ${CMAKE_CURRENT_SOURCE_DIR}/findmy/UARP
+    ${CMAKE_CURRENT_SOURCE_DIR}/io
+    ${CMAKE_CURRENT_SOURCE_DIR}/lea_snk
+    ${CMAKE_CURRENT_SOURCE_DIR}/lea_src
+    ${CMAKE_CURRENT_SOURCE_DIR}/malleus
+    ${CMAKE_CURRENT_SOURCE_DIR}/mijia
+    ${CMAKE_CURRENT_SOURCE_DIR}/mp
+    ${CMAKE_CURRENT_SOURCE_DIR}/music_playback
+    ${CMAKE_CURRENT_SOURCE_DIR}/music_playback/audio_decode_stream
+    ${CMAKE_CURRENT_SOURCE_DIR}/ota
+    ${CMAKE_CURRENT_SOURCE_DIR}/power
+    ${CMAKE_CURRENT_SOURCE_DIR}/smart_pa
+    ${CMAKE_CURRENT_SOURCE_DIR}/source_play
+    ${CMAKE_CURRENT_SOURCE_DIR}/test
+    ${CMAKE_CURRENT_SOURCE_DIR}/transfer_path
+    ${CMAKE_CURRENT_SOURCE_DIR}/uart_dfu
+    ${CMAKE_CURRENT_SOURCE_DIR}/uart
+)
+message("Dashboard demo support: ${CONFIG_REALTEK_APP_DASHBOARD_DEMO_SUPPORT}")
+message("LVGL demo support: ${CONFIG_REALTEK_APP_USE_LVGL_FOR_DASHBOARD}")
+
+	 HEADER_DIRECTORIES(bt_audio_trx_private_include_dir ${CMAKE_CURRENT_SOURCE_DIR})
+
+	 set(DIR_TO_REMOVE "${CMAKE_CURRENT_SOURCE_DIR}/panel/gui_lib/include")
+     list(REMOVE_ITEM bt_audio_trx_private_include_dir ${DIR_TO_REMOVE})
+     target_include_directories(dashboard PUBLIC ${bt_audio_trx_private_include_dir})
+	
+target_precompile_headers(dashboard PUBLIC 
+           ${CMAKE_CURRENT_SOURCE_DIR}/app/app_flags.h
+           ${CMAKE_CURRENT_SOURCE_DIR}/app/app_flags_customer.h
+           ${CMAKE_CURRENT_SOURCE_DIR}/app/app_lea_flags.h
+           ${CMAKE_CURRENT_SOURCE_DIR}/../../../inc/bluetooth/leaudio/ble_audio_flags.h
+            )
+			
+if(CONFIG_REALTEK_APP_USE_LVGL_FOR_DASHBOARD)
+    message(STATUS "LVGL demo support enabled")
+else()
+    file(GLOB_RECURSE lvgl_srcs 
+        ./lvgl_app/*.c
+        ./lvglv9_port/*.c
+    )
+    list(REMOVE_ITEM dashboard_app_srcs ${lvgl_srcs})
+    message(STATUS "LVGL demo support disabled - removed lvgl sources")
+endif()
+
+target_sources(dashboard PRIVATE ${dashboard_app_srcs})
+
+target_include_directories(dashboard PRIVATE ${BASE_INCLUDE_DIRS})
+
+if(CONFIG_REALTEK_APP_USE_LVGL_FOR_DASHBOARD)
+    target_include_directories(dashboard 
+        PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lvgl_app
+        PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lvglv9_port
+    )
+endif()
+# Mijia related
+if(CONFIG_REALTEK_APP_DASHBOARD_WITH_MIJIA)
+file(GLOB_RECURSE dashboard_mijia_app_srcs ./mijia/mijia_app/*.c )
+target_sources(dashboard PRIVATE ${dashboard_mijia_app_srcs})
+target_sources(dashboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../mcu/module/rtc_calendar/rtc_calendar.c)
+target_include_directories(dashboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../mcu/module/rtc_calendar/)
+# Only use precompiled headers if not in CI environment to avoid path length issues
+if(NOT IS_CI_CHECK_FLOW)
+    target_precompile_headers(dashboard PRIVATE  ${CMAKE_CURRENT_SOURCE_DIR}/mijia/custom_mi_config.h)
+endif()
+target_include_directories(dashboard 
+        PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/mijia
+        PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/mijia/mijia_app
+    )
+target_compile_definitions(dashboard PRIVATE
+    MI_LOG_ENABLED=1
+    ENABLE_RTK_MESH=0
+    CUSTOMIZED_MI_CONFIG_FILE=\"custom_mi_config.h\"
+    MIBLE_API_SYNC=1
+)
+if(CONFIG_REALTEK_APP_DASHBOARD_WITH_MIJIA_SECURE)
+file(GLOB_RECURSE dashboard_mijia_secure_srcs 
+    ./mijia/json/*.c
+    ./mijia/lock/*.c
+    ./mijia/miot_spec/*.c)
+target_sources(dashboard PRIVATE ${dashboard_mijia_secure_srcs})
+target_include_directories(dashboard 
+        PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/mijia
+        PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/mijia/json
+        PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/mijia/lock
+        PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/mijia/miot_spec
+    )
+target_compile_definitions(dashboard PRIVATE MI_BLE_MSC_ENABLE=1)
+endif()
+endif()
+

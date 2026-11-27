@@ -1,0 +1,9 @@
+/*
+ * Copyright (c) 2026, Realtek Semiconductor Corporation
+ *
+ * SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+ */
+#ifndef _symboltable_uuid_h
+#define _symboltable_uuid_h
+#define DEFINE_symboltable_uuid { 0x48,0x09,0x04,0x25,0xe0,0xf4,0xef,0x11,0xa2,0xfe,0xb3,0x7c,0x76,0x40,0x58,0x52 }
+#endif

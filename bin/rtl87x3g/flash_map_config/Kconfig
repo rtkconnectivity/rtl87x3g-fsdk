@@ -1,0 +1,118 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+
+if SOC_SERIES_RTL87X3G
+
+choice REALTEK_FLASH_MAP
+  prompt "flash map"
+  default REALTEK_FLASH_MAP_4M
+  help
+    specify flash map header file directory
+
+config REALTEK_FLASH_MAP_4M
+   bool "4M flash map"
+   help
+     flash_4M
+
+if REALTEK_FLASH_MAP_4M
+config REALTEK_FLASH_MAP_PATH
+   string
+   default "./bin/rtl87x3g/flash_map_config/4M/flash_4M"
+
+config REALTEK_TRAGET_4M
+   bool 
+   default y
+endif
+
+config REALTEK_FLASH_MAP_4M_GCC
+   bool "4M GCC flash map"
+   help
+     flash_4M_gcc
+
+if REALTEK_FLASH_MAP_4M_GCC
+
+config REALTEK_TRAGET_4M
+   bool 
+   default y
+
+config REALTEK_FLASH_MAP_PATH
+   string
+   default "./bin/rtl87x3g/flash_map_config/4M_gcc"
+endif
+
+config REALTEK_FLASH_MAP_16M
+   bool "16M flash map"
+   help
+     flash_16M
+
+if REALTEK_FLASH_MAP_16M
+config REALTEK_FLASH_MAP_PATH
+   string
+   default "./bin/rtl87x3g/flash_map_config/16M/flash_16M"
+endif
+
+config REALTEK_FLASH_MAP_16M_GCC
+   bool "16M GCC flash map"
+   help
+     flash_16M_gcc
+
+if REALTEK_FLASH_MAP_16M_GCC
+config REALTEK_FLASH_MAP_PATH
+   string
+   default "./bin/rtl87x3g/flash_map_config/16M_gcc"
+endif
+
+
+config REALTEK_FLASH_MAP_16M_TRANSCEIVER
+   bool "16M flash map"
+   help
+     transceiver flash_16M
+
+if REALTEK_FLASH_MAP_16M_TRANSCEIVER
+config REALTEK_FLASH_MAP_PATH
+   string
+   default "./bin/rtl87x3g/flash_map_config/16M_transceiver/flash_16M"
+endif
+
+config REALTEK_FLASH_MAP_4M_TRANSCEIVER
+   bool "16M flash map"
+   help
+     transceiver flash_4M
+
+if REALTEK_FLASH_MAP_4M_TRANSCEIVER
+config REALTEK_FLASH_MAP_PATH
+   string
+   default "./bin/rtl87x3g/flash_map_config/4M_transceiver"
+endif
+
+config REALTEK_FLASH_MAP_CUSTOMIZED
+   bool "customized flash map"
+   help
+     customized flash map directory
+
+if REALTEK_FLASH_MAP_CUSTOMIZED
+config REALTEK_FLASH_MAP_PATH
+   string "customized flash map header file path"
+   help
+     set customized flash map header file directory
+endif
+
+endchoice
+
+
+choice REALTEK_COMPILE_BANK
+   prompt "bank type"
+   default REALTEK_COMPILE_BANK0
+
+config REALTEK_COMPILE_BANK0
+   bool "bank 0"
+
+config REALTEK_COMPILE_BANK1
+   bool "bank 1"
+
+endchoice
+
+endif

@@ -1,0 +1,27 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+Import('SDK_ROOT')
+#import config
+from building import *
+
+# add the general drivers.
+src     = Glob('*.c')
+
+if GetDepend('CONFIG_REALTEK_BUILD_GUI_410_502_DEMO') or GetDepend('CONFIG_REALTEK_BUILD_CHARGECASE_410_502_DEMO'):
+        SrcRemove(src,'example_gui_img.c')
+cwd = GetCurrentDir()
+
+# CPPPATH = [cwd]
+
+path = [SDK_ROOT + '/board/evb/honeygui/src/application',
+        SDK_ROOT + '/board/evb/honeygui/src/application/root_image']
+
+
+objs = DefineGroup('app', src, depend = [''], CPPPATH = path)
+
+objs += SConscript(SDK_ROOT + '/src/sample/gui/example/SConscript')
+
+Return('objs')

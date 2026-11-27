@@ -1,0 +1,112 @@
+/*
+ * Copyright (c) 2026, Realtek Semiconductor Corporation
+ *
+ * SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+ */
+
+#ifndef __GUI_IMG_LIVE_H__
+#define __GUI_IMG_LIVE_H__
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/*============================================================================*
+ *                        Header Files
+ *============================================================================*/
+#include "guidef.h"
+#include "gui_api.h"
+#include "draw_img.h"
+#include "gui_img.h"
+#include "gui_fb.h"
+
+
+/*============================================================================*
+ *                         Types
+ *============================================================================*/
+
+typedef enum
+{
+    IMG_LIVE_MJPEG,
+
+} GUI_IMG_LIVE_ENUM;
+
+
+
+/** @brief  stb img widget information structure */
+typedef struct
+{
+    gui_obj_t base;
+    gui_img_t *img;
+
+    void *data;                 // mem address or filesystem path
+    uint32_t num_frame;
+    uint8_t **array;            // mjpeg: jpeg array
+    void *frame_buff;
+    float fps;
+    uint32_t frame_cur;
+    uint8_t img_type: 3;
+    uint8_t src_mode: 3;
+
+} gui_img_live_t;
+
+
+
+/* Session identifier for input/output functions (name, members and usage are as user defined) */
+typedef struct
+{
+    void *mem_addr;               /* Input stream */
+    uint8_t *fbuf;          /* Output frame buffer */
+    unsigned int wfbuf;     /* Width of the frame buffer [pix] */
+    uint8_t state;          /* input state: 0 init, 1 inputing */
+} LIVE_IODEV;
+
+/*============================================================================*
+ *                         Constants
+ *============================================================================*/
+
+
+/*============================================================================*
+ *                         Macros
+ *============================================================================*/
+
+#define IMG_LIVE_FPS (25)  // default 25 fps, 40 ms
+// #define IMG_LIVE_TJPGDEC
+
+
+/*============================================================================*
+ *                         Variables
+ *============================================================================*/
+
+
+/*============================================================================*
+ *                         Functions
+ *============================================================================*/
+
+/**
+ * @brief Create a live image widget with buffer.
+ * @note This widget is used to display live images that can be played.
+ * @note The data of the image can be static char or data transformed by BLE.
+ * @param parent The parent widget.
+ * @param name The widget's name.
+ * @param addr The data address of the image.
+ * @param x The X-axis coordinate.
+ * @param y The Y-axis coordinate.
+ * @param w The widget width.
+ * @param h The widget height.
+ * @return gui_img_live_t*
+ */
+gui_img_live_t *gui_img_live_create_from_mem(void           *parent,
+                                             const char     *name,
+                                             void           *addr,
+                                             int16_t         x,
+                                             int16_t         y,
+                                             int16_t         w,
+                                             int16_t         h);
+
+
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

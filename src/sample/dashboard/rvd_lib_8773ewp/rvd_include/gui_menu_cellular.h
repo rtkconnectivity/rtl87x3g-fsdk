@@ -1,0 +1,111 @@
+/*
+ * Copyright (c) 2026, Realtek Semiconductor Corporation
+ *
+ * SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+ */
+
+#ifndef __GUI_MENU_CELLULAR_H__
+#define __GUI_MENU_CELLULAR_H__
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/*============================================================================*
+ *                        Header Files
+ *============================================================================*/
+#include "guidef.h"
+#include "gui_fb.h"
+#include "gui_win.h"
+
+/*============================================================================*
+ *                         Types
+ *============================================================================*/
+
+/** @brief  Menu_cellular structure. */
+typedef struct gui_menu_cellular
+{
+    gui_win_t base; //!< base structure
+    void *overwrite;
+    int x, y ;
+    int16_t speed[2];
+    int16_t left, right, top, bottom;
+    int16_t left_offset, right_offset, top_offset, bottom_offset;
+    int16_t touch_y;
+    bool render;
+} gui_menu_cellular_t;
+struct gui_menu_cellular_gesture_parameter
+{
+    gui_event_cb_t callback_function;
+    void *parameter;
+};
+
+/*============================================================================*
+ *                         Constants
+ *============================================================================*/
+
+
+/*============================================================================*
+ *                         Macros
+ *============================================================================*/
+
+
+/*============================================================================*
+ *                         Variables
+ *============================================================================*/
+
+
+/*============================================================================*
+ *                         Functions
+ *============================================================================*/
+
+/**
+ * @brief Create a honeycomb effect widget.
+ *
+ * @param parent The father widget nested in.
+ * @param icon_size Icon's width(px).
+ * @param icon_array Icons set's file address array.
+ * @param array_size The array's size.
+ * @return gui_menu_cellular_t*
+ */
+gui_menu_cellular_t *gui_menu_cellular_create(void     *parent,
+                                              int       icon_size,
+                                              uint32_t *icon_array[],
+                                              int       array_size);
+/**
+ * @brief Config offset.
+ *
+ * @param menu_cellular The menu_cellular pointer.
+ * @param offset_x  Offset_x.
+ * @param offset_y  Offset_y.
+ */
+void gui_menu_cellular_offset(gui_obj_t *menu_cellular, int offset_x, int offset_y);
+
+/**
+ * @brief Listen to click events on the cellular menu.
+ *
+ * It processes the click event based on the given gesture parameters.
+ *
+ * @param menu_cellular Pointer to the cellular menu structure.
+ * @param para_array Array of gesture parameters corresponding to the click event.
+ * @param array_length Length of the gesture parameters array.
+ */
+void gui_menu_cellular_on_click(gui_menu_cellular_t *menu_cellular,
+                                struct gui_menu_cellular_gesture_parameter *para_array, int array_length);
+/**
+ * @brief Create a honeycomb effect widget (ftl address mode).
+ *
+ * @param parent The father widget nested in.
+ * @param icon_size Icon's width(px).
+ * @param icon_array Icons set's file address array (ftl address mode).
+ * @param array_size The array's size.
+ * @return gui_menu_cellular_t*
+ */
+gui_menu_cellular_t *gui_menu_cellular_create_ftl(void     *parent,
+                                                  int       icon_size,
+                                                  uint32_t *icon_array[],
+                                                  int       array_size);
+#ifdef __cplusplus
+}
+#endif
+
+#endif

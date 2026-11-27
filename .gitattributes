@@ -1,0 +1,21 @@
+# 统一换行处理:文本走 LF,已知二进制强制 binary。
+* text=auto
+*.bin binary
+*.lib binary
+*.a binary
+*.exe binary
+*.dll binary
+*.so binary
+*.zip binary
+*.png binary
+*.bmp binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.pickle binary
+*.ttf binary
+*.otf binary
+*.gch binary
+*.su binary

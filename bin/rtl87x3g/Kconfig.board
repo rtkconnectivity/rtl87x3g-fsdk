@@ -1,0 +1,56 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+
+if SOC_SERIES_RTL87X3G
+choice SOC_RTL8773E_PARTNUMBER
+    prompt "select RTL8773E partnumber"
+
+config SOC_RTL8773EWE
+    bool "RTL8773EWE"
+
+config SOC_RTL8773EWE_VP
+    bool "RTL8773EWE-VP"
+
+config SOC_RTL8773EWE_VS
+    bool "RTL8773EWE-VS"
+
+config SOC_RTL8773EWP
+    bool "RTL8773EWP"
+
+endchoice
+
+config REALTEK_TARGET_RTL8773EWE
+    int
+    default 1 if SOC_RTL8773EWE
+    default 0
+    help
+      TARGET_RTL8773EWE
+
+config REALTEK_TARGET_RTL8773EWE_VP
+    int
+    default 1 if SOC_RTL8773EWE_VP
+    default 0
+    help
+      TARGET_RTL8773EWE_VP
+	  
+config REALTEK_TARGET_RTL8773EWE_VS
+    int
+    default 1 if SOC_RTL8773EWE_VS
+    default 0
+    help
+      TARGET_RTL8773EWE_VS
+
+config REALTEK_TARGET_RTL8773EWP
+    int
+    default 1 if SOC_RTL8773EWP
+    default 0
+    help
+      TARGET_RTL8773EWP
+
+
+rsource "flash_map_config/Kconfig"
+
+endif

@@ -1,0 +1,192 @@
+/*
+ * Copyright (c) 2026, Realtek Semiconductor Corporation
+ *
+ * SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+ */
+
+#ifndef __GUI_SEEKBAR_H__
+#define __GUI_SEEKBAR_H__
+#ifdef __cplusplus
+extern "C" {
+#endif
+/*============================================================================*
+ *                        Header Files
+ *============================================================================*/
+#include "guidef.h"
+#include "gui_fb.h"
+#include "gui_progressbar.h"
+#include "gui_img.h"
+
+
+/*============================================================================*
+ *                         Types
+ *============================================================================*/
+
+/** @brief  ... */
+typedef struct gui_seekbar
+{
+    gui_progressbar_t base;
+
+    gui_img_t *slider_img;
+    bool hit_slider;
+    bool press_flag;
+    void *press_cb;
+    void *release_cb;
+    void *release_cb_p;
+    void *press_cb_p;
+    int deltaX_old;
+    uint16_t arcx;
+    uint16_t arcy;
+    uint16_t arc_r;
+    uint16_t arc_w;
+    uint16_t last_pro;
+    float arc_start;
+    float arc_end;
+    gui_animate_t *animate;
+    const uint8_t *thumb_picture_highlight;
+    const uint8_t *thumb_picture;
+} gui_seekbar_t;
+
+//_GUI_API_DEFINE(gui_seekbar_t)
+typedef struct __gui_api_gui_seekbar_t
+{
+    void (*animate)(gui_seekbar_t *o, uint32_t dur, int repeat_count, void *callback, void *p);
+    float (*get_progress)(gui_seekbar_t *_this);
+    void (*set_progress)(gui_seekbar_t *_this, float progress);
+    void (*on_change)(gui_seekbar_t *_this, gui_event_cb_t function, void *param);
+//_GUI_API_DECLARE(gui_seekbar_t)
+} _gui_api_gui_seekbar_t; extern _gui_api_gui_seekbar_t _gui_api_for_gui_seekbar_t;
+/*============================================================================*
+ *                         Constants
+ *============================================================================*/
+
+
+/*============================================================================*
+ *                         Macros
+ *============================================================================*/
+
+
+/*============================================================================*
+ *                         Variables
+ *============================================================================*/
+
+
+/*============================================================================*
+ *                         Functions
+ *============================================================================*/
+
+/**
+  * @brief  Create a vertical seekbar based on a picture.
+  * @param  parent The parent widget it is nested in.
+  * @param  filename The name of this seekbar widget.
+  * @param  x The X-axis coordinate relative to the parent widget.
+  * @param  y The Y-axis coordinate relative to the parent widget.
+  * @return Return the widget object pointer.
+  */
+gui_seekbar_t *gui_seekbar_create_img_v(void       *parent,
+                                        const char *name,
+                                        int16_t     x,
+                                        int16_t     y);
+/**
+  * @brief  Create a horizontal seekbar based on a picture.
+  * @param  parent The parent widget it is nested in.
+  * @param  filename The name of this seekbar widget.
+  * @param  x The X-axis coordinate relative to the parent widget.
+  * @param  y The Y-axis coordinate relative to the parent widget.
+  * @return Return the widget object pointer.
+  */
+gui_seekbar_t *gui_seekbar_create_img_h(void       *parent,
+                                        const char *name,
+                                        int16_t     x,
+                                        int16_t     y);
+/**
+  * @brief  Create a horizontal movie seekbar based on a picture.
+  * @param  parent The parent widget it is nested in.
+  * @param  picture_array The image array address.
+  * @param  array_length The image array length.
+  * @param  x The X-axis coordinate relative to the parent widget.
+  * @param  y The Y-axis coordinate relative to the parent widget.
+  * @return Return the widget object pointer.
+  */
+gui_seekbar_t *gui_seekbar_create_movie_h(void      *parent,
+                                          void     **picture_array,
+                                          uint16_t   array_length,
+                                          int16_t    x,
+                                          int16_t    y);
+/**
+  * @brief  Create a vertical movie seekbar based on a picture.
+  * @param  parent The parent widget it is nested in.
+  * @param  picture_array The image array address.
+  * @param  array_length The image array length.
+  * @param  x The X-axis coordinate relative to the parent widget.
+  * @param  y The Y-axis coordinate relative to the parent widget.
+  * @return Return the widget object pointer.
+  */
+gui_seekbar_t *gui_seekbar_create_movie_v(void      *parent,
+                                          void     **picture_array,
+                                          uint16_t   array_length,
+                                          int16_t    x,
+                                          int16_t    y);
+/**
+  * @brief  Create an arc movie seekbar based on a picture.
+  * @param  parent The parent widget it is nested in.
+  * @param  picture_array The image array address.
+  * @param  array_length The image array length.
+  * @param  x The X-axis coordinate relative to the parent widget.
+  * @param  y The Y-axis coordinate relative to the parent widget.
+  * @param  arc_x The X coordinate of the arc.
+  * @param  arc_y The Y coordinate of the arc.
+  * @param  arc_w The width of the arc.
+  * @param  arc_start The start angle of the arc.
+  * @param  arc_end The end angle of the arc.
+  * @return Return the widget object pointer.
+  */
+gui_seekbar_t *gui_seekbar_create_movie_arc(void      *parent,
+                                            void     **picture_array,
+                                            uint16_t   array_length,
+                                            int16_t    x,
+                                            int16_t    y,
+                                            uint16_t   arc_x,
+                                            uint16_t   arc_y,
+                                            uint16_t   arc_r,
+                                            uint16_t   arc_w,
+                                            float      arc_start,
+                                            float      arc_end);
+/**
+  * @brief  Create a horizontal movie seekbar based on a picture.
+  * @param  parent The parent widget it is nested in.
+  * @param  picture_array The image array address.
+  * @param  array_length The image array length.
+  * @param  x The X-axis coordinate relative to the parent widget.
+  * @param  y The Y-axis coordinate relative to the parent widget.
+  * @return Return the widget object pointer.
+  */
+gui_seekbar_t *gui_seekbar_create_movie_h_double(void      *parent,
+                                                 void     **picture_array,
+                                                 uint16_t   array_length,
+                                                 int16_t    x,
+                                                 int16_t    y);
+/**
+  * @brief  Create a horizontal seekbar with a thumb image.
+  * @param  parent The parent widget it is nested in.
+  * @param  picture_pointer The thumb image pointer.
+  * @param  picture_highlight_pointer The thumb image highlight pointer.
+  * @param  x The X-axis coordinate relative to the parent widget.
+  * @param  y The Y-axis coordinate relative to the parent widget.
+  * @param  bar_width The width of the seekbar.
+  * @return Return the widget object pointer.
+  */
+gui_seekbar_t *gui_seekbar_create_thumb_h(void    *parent,
+                                          void    *picture_pointer,
+                                          void    *picture_highlight_pointer,
+                                          int16_t  x,
+                                          int16_t  y,
+                                          uint16_t bar_width);
+
+
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

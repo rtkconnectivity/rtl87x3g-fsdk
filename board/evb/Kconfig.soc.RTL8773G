@@ -1,0 +1,105 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+
+menuconfig REALTEK_BLE_MGR
+   bool "ble mgr"
+
+if REALTEK_BLE_MGR
+rsource "ble_mgr_lib/Kconfig"
+endif
+
+menuconfig REALTEK_BLE_AUDIO
+   bool "ble audio"
+
+if REALTEK_BLE_AUDIO
+rsource "ble_audio_lib/Kconfig"
+endif
+
+menuconfig REALTEK_MALLEUS
+   bool "malleus effect"
+   help
+      use malleus lib
+
+if REALTEK_MALLEUS
+rsource "malleus_lib/Kconfig"
+endif
+
+menuconfig REALTEK_FILESYSTEM
+   bool "filesystem"
+   help
+      use filesystem function
+
+if REALTEK_FILESYSTEM
+rsource "filesystem_lib/Kconfig"
+endif
+
+rsource "framework/Kconfig"
+
+menuconfig REALTEK_ADPCM
+   bool "ADPCM"
+   help
+      adpcm encode lib
+if REALTEK_ADPCM
+config REALTEK_ADPCM_TARGET_NAME
+   string
+   default "libima_adpcm_enc"
+endif
+
+menuconfig REALTEK_GFPS
+   bool "gfps"
+   help
+      gfps lib
+if REALTEK_GFPS
+rsource "gfps_lib/Kconfig"
+endif
+
+menuconfig REALTEK_SD
+   bool "sd"
+   help
+      use sd function
+if REALTEK_SD
+rsource "sd_lib/Kconfig"
+endif
+
+menuconfig REALTEK_MALLEUS
+   bool "malleus"
+   help
+      use sd function
+if REALTEK_SD
+rsource "malleus_lib/Kconfig"
+endif
+
+menuconfig REALTEK_LWIP
+   bool "lwip"
+   help
+      use lwip function
+if REALTEK_LWIP
+rsource "lwip_lib/Kconfig"
+endif
+
+menuconfig REALTEK_MBEDTLS
+   bool "mbedtls"
+   help
+      use mbedtls function
+if REALTEK_MBEDTLS
+rsource "mbedtls_lib/Kconfig"
+endif
+
+menuconfig REALTEK_USB
+   bool "usb"
+   help
+      use usb function
+if REALTEK_USB
+rsource "usb_lib/Kconfig.usb"
+endif
+
+menuconfig REALTEK_USB_HAL
+   bool "usb hal"
+   help
+      use usb hal
+if REALTEK_USB_HAL
+rsource "usb_lib/Kconfig.usb_hal"
+endif

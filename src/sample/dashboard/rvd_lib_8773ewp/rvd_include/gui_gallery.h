@@ -1,0 +1,148 @@
+/*
+ * Copyright (c) 2026, Realtek Semiconductor Corporation
+ *
+ * SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+ */
+
+#ifndef __GUI_GALLERY_H__
+#define __GUI_GALLERY_H__
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+/*============================================================================*
+ *                        Header Files
+ *============================================================================*/
+#include "guidef.h"
+#include "gui_api.h"
+#include "gui_img.h"
+
+
+/*============================================================================*
+ *                         Types
+ *============================================================================*/
+
+#ifdef  __CC_ARM
+#pragma anon_unions
+#endif
+
+typedef struct
+{
+    float center_percent;     // center area percent
+    float side_scale;         // side img default scale
+    float side_pos_percent;   // side img midline position percent
+
+    void **img_array;
+    void *data_main_bg;
+    void *data_center_bg;
+    uint8_t num_pic;
+    uint8_t src_mode[3];   // main_bg, center_bg, pic
+
+} gui_gallery_config_t;
+
+typedef struct
+{
+    gui_obj_t base;             //!< base structure
+    gui_img_t *img_main_bg;
+    gui_img_t *img_center_bg;
+    gui_img_t *img[3];        // left(up), right(down), center
+    gui_img_t *img_bottom[2];   // left(up), right(down)
+
+    void **img_array;
+    uint32_t num_pic    : 8;
+    uint32_t idx_center : 8;  // count from 0
+    uint32_t idx_hold   : 8;  // count from 0, idx center before hold
+    uint32_t loop_en    : 1;
+    uint32_t src_mode   : 3;
+    float center_percent;     // center area percent
+    float side_scale;         // side img default scale
+    float side_pos_percent;   // side img midline position percent
+    int16_t pos_l;            // midline
+    int16_t pos_c;
+    int16_t pos_r;
+
+
+    int16_t release_x;
+    uint8_t checksum;
+} gui_gallery_t;
+
+/*============================================================================*
+ *                         Constants
+ *============================================================================*/
+
+
+/*============================================================================*
+ *                         Macros
+ *============================================================================*/
+
+#define RAD(d)        (d*3.1415926f/180.0f)     //!< angle to rad
+
+#define DEFAULT_CENTER_PERCENT (0.667f)     //!< center area percent
+#define DEFAULT_SIDE_POS_PERCENT (0.1f)     //!< side area percent
+#define DEFAULT_SIDE_SCALE (0.4f)
+
+
+/*============================================================================*
+ *                         Variables
+ *============================================================================*/
+
+typedef enum
+{
+    GALLERY_IMG_IDX_LEFT = 0,
+    GALLERY_IMG_IDX_CENTER = 1,
+    GALLERY_IMG_IDX_RIGHT = 2,
+    GALLERY_IMG_IDX_BTM_LEFT = 0,
+    GALLERY_IMG_IDX_BTM_RIGHT = 1,
+
+    GALLERY_LEFT  = 0,
+    GALLERY_RIGHT = 1,
+    GALLERY_CENTER = 2,
+} GALLERY_IMG_IDX;
+
+
+/*============================================================================*
+ *                         Functions
+ *============================================================================*/
+
+/**
+ * @brief Set the blend mode for the perspective image.
+ * @param perspective The perspective widget pointer.
+ * @param img_index The perspective image's index.
+ * @param mode The enumeration value of the mode is BLEND_MODE_TYPE.
+ */
+void gui_gallery_set_mode(gui_gallery_t *perspective,
+                          uint8_t            img_index,
+                          BLEND_MODE_TYPE    mode);
+
+/**
+ * @brief Set the perspective image.
+ * @param perspective The perspective widget pointer.
+ * @param img_file The image file data, set flg_fs true when using filesystem.
+ */
+void gui_gallery_set_img(gui_gallery_t *perspective, gui_gallery_config_t *config);
+
+/**
+ * @brief Create a 3D perspective widget, with images loaded from filesystem or memory address.
+ * @param parent Parent widget.
+ * @param name Widget name.
+ * @param img_file The image file data, set flg_fs true when using filesystem.
+ * @param x Left coordinate.
+ * @param y Top coordinate.
+ * @param w Width.
+ * @param h Height.
+ * @return Return the perspective widget pointer.
+ */
+gui_gallery_t *gui_gallery_create(void                      *parent,
+                                  const char                *name,
+                                  gui_gallery_config_t *config,
+                                  int16_t                    x,
+                                  int16_t                    y,
+                                  int16_t                    w,
+                                  int16_t                    h);
+
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

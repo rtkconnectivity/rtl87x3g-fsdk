@@ -1,0 +1,42 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+
+menu "board option"
+config SOC_SERIES_RTL87X3G
+	bool "RTL8773g"
+	default y
+rsource "../../bin/rtl87x3g/Kconfig.board"
+endmenu
+
+config REALTEK_SOC_SERIES_NAME
+   string
+   default "RTL8773g"
+
+menu "compile option"
+choice
+   prompt "COMPILE Option"
+   default REALTEK_COMPILE_ALL
+   help
+     select compile type
+
+config REALTEK_COMPILE_ALL
+   bool "compile all"
+
+config REALTEK_COMPILE_APP_ONLY
+   bool "compile app only"
+
+endchoice
+
+endmenu
+
+
+if REALTEK_COMPILE_ALL
+    orsource "Kconfig.RTL8773G"
+endif
+
+if REALTEK_COMPILE_APP_ONLY
+    orsource "Kconfig.RTL8773G.sdk"
+endif

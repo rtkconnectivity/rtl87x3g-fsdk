@@ -1,0 +1,23 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+
+mainmenu "realtek audiotrx mainmenu"
+
+menu "audiotrx"
+rsource "../../../src/Kconfig"
+endmenu
+
+config REALTEK_BT_AUDIO_TRX_APP
+   bool 
+   default y
+config SOC_SERIES_RTL8763EWE
+   bool 
+   default n
+config REALTEK_BUILD_CJSON
+   bool
+   default y    
+
+rsource "../../../Kconfig"

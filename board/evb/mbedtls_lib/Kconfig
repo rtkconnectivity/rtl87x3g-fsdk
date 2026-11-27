@@ -1,0 +1,16 @@
+#
+# Copyright (c) 2026, Realtek Semiconductor Corporation
+#
+# SPDX-License-Identifier: LicenseRef-Realtek-5-Clause
+#
+if REALTEK_MBEDTLS
+
+config REALTEK_MBEDTLS_TARGET_NAME
+   string
+   default "libmbedtls"
+config REALTEK_RTL87X3G_ALIPAY
+    bool "RTL87X3G ALIPAY ENABLE"
+    default n
+    help
+       Use the mbedtls configuration options that match the Alipay third-party library.
+endif

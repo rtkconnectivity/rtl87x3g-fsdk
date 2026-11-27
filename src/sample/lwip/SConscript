@@ -1,0 +1,11 @@
+# for module compiling
+import os
+from building import *
+
+
+objs = []
+cwd  = GetCurrentDir()
+
+objs = objs + SConscript(cwd + '/src/SConscript')
+
+Return('objs')

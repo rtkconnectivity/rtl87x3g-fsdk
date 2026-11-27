@@ -1,0 +1,17 @@
+
+# --- build/release working metadata (never commit) ---
+/staging/
+/out/
+/.asset_sha256
+
+# --- fetched release payload (restored by fetch_assets.py) ---
+/bin.zip
+/tool.zip
+/bin/.asset_sha256
+/bin/rtl87x3g/app_demo_bin
+/tool/.asset_sha256
+/tool/*
+!/tool/README
+!/tool/Gadgets
+!/tool/flash
+!/tool/meta_tools
